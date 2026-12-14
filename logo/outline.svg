@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 849" width="1280" height="849">
+  <g fill="none" stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Teton skyline -->
+    <path d="M40 425 L100 412 L140 398 L178 382 L212 352 L232 347 L262 372 L298 332 L330 302 L352 296 L368 297 L392 320 L414 345 L442 372 L472 386 L500 410 L530 396 L558 372 L580 352 L604 343 L626 356 L652 380 L690 400 L742 420 L764 408 L792 386 L816 370 L840 358 L862 362 L902 388 L945 420 L992 402 L1052 386 L1112 375 L1160 368 L1210 372 L1250 368"/>
+    <!-- snow / ridge details -->
+    <path d="M330 302 L322 345 L300 380" stroke-width="3"/>
+    <path d="M604 343 L596 380 L575 410" stroke-width="3"/>
+    <path d="M840 358 L846 392 L870 420" stroke-width="3"/>
+    <!-- foothills -->
+    <path d="M40 470 L120 455 L178 474" stroke-width="3.5"/>
+    <path d="M950 506 L975 488 L1040 440 L1140 418 L1250 405" stroke-width="3.5"/>
+
+    <!-- Left wing gable -->
+    <path d="M55 587 L248 452 L440 587"/>
+    <path d="M80 572 L80 696 M405 572 L405 696"/>
+    <rect x="210" y="524" width="74" height="37"/>
+    <rect x="98" y="607" width="78" height="89"/>
+    <rect x="313" y="607" width="78" height="89"/>
+    <rect x="205" y="607" width="81" height="89"/>
+
+    <!-- Central roof + chimney -->
+    <path d="M405 545 L420 530 L561 530 M737 530 L862 530 L875 545"/>
+    <path d="M708 530 L708 483 L737 483 L737 530"/>
+    <!-- Central gable with truss -->
+    <path d="M488 582 L635 478 L785 582"/>
+    <path d="M510 572 L760 572"/>
+    <path d="M635 478 L635 572 M570 572 L635 510 L700 572" stroke-width="4"/>
+    <path d="M512 576 L512 692 M755 576 L755 692" stroke-width="4"/>
+    <rect x="540" y="612" width="52" height="43"/>
+    <rect x="675" y="612" width="52" height="68"/>
+    <rect x="772" y="612" width="52" height="43"/>
+
+    <!-- Right wing gable -->
+    <path d="M840 592 L985 477 L1155 592"/>
+    <path d="M862 580 L862 696 M1128 580 L1128 696"/>
+    <rect x="888" y="612" width="44" height="43"/>
+    <rect x="1050" y="612" width="47" height="43"/>
+    <path d="M945 590 L1035 590" stroke-width="4"/>
+    <path d="M960 600 L960 696" stroke-width="3"/>
+
+    <!-- Stone wainscot + ground -->
+    <path d="M80 657 L98 657 M176 657 L205 657 M286 657 L313 657 M391 657 L675 657 M727 657 L1128 657" stroke-width="3"/>
+    <path d="M30 697 L1250 697"/>
+  </g>
+</svg>
