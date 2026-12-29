@@ -21,7 +21,6 @@
   --card: #fff;
   --pressed: #ffe0ea;
   --chart: #b77ee8;
-  --pet: #fffaf2;
   --px: 'Px', monospace;
   --tt: 'Term', ui-monospace, Menlo, monospace;
 }
@@ -200,8 +199,6 @@ button { cursor: pointer; }
 .stack { display: grid; gap: 8px; margin-bottom: 8px; }
 .note { color: var(--ink2); font-size: 18px; margin: 0 0 10px; }
 
-.flash { position: fixed; inset: 0; background: var(--card); z-index: 99; animation: flash .35s forwards; pointer-events: none; }
-@keyframes flash { to { opacity: 0; } }
 
 /* full-screen photo viewer */
 .viewerfull { position: fixed; inset: 0; z-index: 70; background: #1a1018; color: #fff; overscroll-behavior: contain; }
@@ -238,7 +235,7 @@ button { cursor: pointer; }
 [data-theme="night"] {
   --bg: #1e1426; --bg2: #2c1e36; --bg3: #120b18; --win: #24182e; --bar: #4a2a50; --bar2: #3a2140;
   --ink: #ffc4e1; --ink2: #c48fb0; --pink: #ff6fa8; --hot: #ff8fbf; --line: #5c3a62; --shadow: #000;
-  --card: #2a1c33; --pressed: #4a2440; --chart: #c8a0ff; --pet: #fff2f8; --butter: #ffd86b;
+  --card: #2a1c33; --pressed: #4a2440; --chart: #c8a0ff; --butter: #ffd86b;
 }
 [data-theme="night"] .btn { color: #24182e; }
 [data-theme="night"] .btn.ghost { color: var(--ink); }
@@ -246,7 +243,6 @@ button { cursor: pointer; }
 [data-theme="night"] input[type="date"] { color-scheme: dark; }
 
 .wide { width: 100%; margin-top: 10px; }
-.prompt.sub { margin-top: 12px; }
 
 /* stats: trend hero */
 .stat.hero { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; text-align: left; padding: 8px 12px; }

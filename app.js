@@ -229,56 +229,21 @@
   }
   const weightsBetween = (a, b) => entries.filter((e) => e.weight != null && e.date >= a && e.date <= b).map((e) => e.weight);
 
+  // Water-weight effect: average of the 5 days before each period vs a week earlier.
   function computeCycle() {
-    const today = todayISO();
-    const periods = [];
+    const starts = [];
+    let lastEnd = null;
     entries.filter((e) => e.period).forEach((e) => {
-      const last = periods[periods.length - 1];
-      if (last && dayDiff(last.end, e.date) <= 2) last.end = e.date; // a missed log inside a period doesn't split it
-      else periods.push({ start: e.date, end: e.date });
+      if (!lastEnd || dayDiff(lastEnd, e.date) > 2) starts.push(e.date); // a missed log inside a period doesn't split it
+      lastEnd = e.date;
     });
-    if (!periods.length) return null;
-    const starts = periods.map((p) => p.start);
-    const lens = [];
-    for (let i = 1; i < starts.length; i++) {
-      const L = dayDiff(starts[i - 1], starts[i]);
-      if (L >= 18 && L <= 45) lens.push(L);
-    }
-    const avgLen = lens.length ? Math.round(mean(lens.slice(-6))) : null;
-    const done = periods.filter((p) => dayDiff(p.end, today) > 2);
-    const avgDur = done.length ? Math.max(1, Math.round(mean(done.slice(-6).map((p) => dayDiff(p.start, p.end) + 1)))) : 5;
-    const lastStart = starts[starts.length - 1];
-    const predStart = addDays(lastStart, avgLen || 28);
-    const predEnd = addDays(predStart, avgDur - 1);
-    const cycleDay = dayDiff(lastStart, today) + 1;
-    const onPeriod = dayDiff(periods[periods.length - 1].end, today) <= 1;
-
-    // water-weight effect: 5 days before a period vs a week earlier
-    const pmsDiffs = [];
+    const diffs = [];
     starts.forEach((s) => {
       const pre = weightsBetween(addDays(s, -5), addDays(s, -1));
       const base = weightsBetween(addDays(s, -14), addDays(s, -8));
-      if (pre.length >= 2 && base.length >= 2) pmsDiffs.push(mean(pre) - mean(base));
+      if (pre.length >= 2 && base.length >= 2) diffs.push(mean(pre) - mean(base));
     });
-
-    // past cycles' average weight
-    const cycles = [];
-    for (let i = 0; i < starts.length - 1; i++) {
-      const w = weightsBetween(starts[i], addDays(starts[i + 1], -1));
-      if (w.length >= 3) cycles.push({ start: starts[i], end: addDays(starts[i + 1], -1), avg: mean(w), n: w.length });
-    }
-
-    // same days of this cycle vs the previous one
-    let cmp = null;
-    if (starts.length >= 2) {
-      const prevStart = starts[starts.length - 2];
-      const k = Math.min(cycleDay, dayDiff(prevStart, lastStart));
-      const cur = weightsBetween(lastStart, today);
-      const prev = weightsBetween(prevStart, addDays(prevStart, k - 1));
-      if (cur.length >= 2 && prev.length >= 2) cmp = { k, cur: mean(cur), prev: mean(prev) };
-    }
-    return { periods, starts, avgLen, avgDur, lastStart, predStart, predEnd, cycleDay, onPeriod,
-      pms: pmsDiffs.length ? { diff: mean(pmsDiffs), n: pmsDiffs.length } : null, cycles, cmp };
+    return diffs.length ? { pms: { diff: mean(diffs), n: diffs.length } } : null;
   }
 
   // ---------- stats ----------
@@ -887,6 +852,8 @@
   }
 
   async function init() {
+    // settings from removed features (in-app camera, pet)
+    ['facing', 'ghost', 'pet'].forEach((k) => { try { localStorage.removeItem('checkup.' + k); } catch { /* private mode */ } });
     applyTheme();
     document.querySelector('.prompt .u').textContent = settings.name;
     applyUnitsLabel();
