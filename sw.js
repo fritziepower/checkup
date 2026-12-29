@@ -1,5 +1,5 @@
 // Offline cache for the app shell. Bump VERSION when files change.
-const VERSION = 'checkup-v4';
+const VERSION = 'checkup-v5';
 const FILES = [
   './',
   './index.html',
